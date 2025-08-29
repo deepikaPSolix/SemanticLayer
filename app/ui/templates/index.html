@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Semantic Layer — Zero Federation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .col { flex: 1 1 360px; }
+    input, textarea, select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc; }
+    button { padding: 8px 12px; border-radius: 10px; border: 1px solid #333; background: #111; color: #fff; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 12px; }
+    th { background: #fafafa; text-align: left; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef; color: #224; font-size: 12px; }
+    .warn { background: #fee; color:#822;}
+    pre { white-space: pre-wrap; background:#f7f7f7; padding:8px; border-radius:8px; font-size:12px;}
+  </style>
+</head>
+<body>
+  <h1>Semantic Layer — Zero Federation</h1>
+
+  <div class="card">
+    <h3>Add Connection</h3>
+    <div class="row">
+      <div class="col"><label>DB ID<input id="db_id" placeholder="crm_us_east"/></label></div>
+      <div class="col"><label>Region<input id="region" placeholder="us-east-1"/></label></div>
+    </div>
+    <div class="row">
+      <div class="col"><label>SQLAlchemy DSN/URL<input id="dsn" placeholder="postgresql+psycopg2://user:pass@host:5432/dbname"/></label></div>
+    </div>
+    <button onclick="addConn()">Add / Update</button>
+    <div id="add_conn_msg"></div>
+  </div>
+
+  <div class="card">
+    <h3>Connected DBs</h3>
+    <div id="conns"></div>
+  </div>
+
+  <div class="card">
+    <h3>Run NL Query</h3>
+    <textarea id="nl" rows="3" placeholder="e.g., list customers with emails"></textarea>
+    <button onclick="runQuery()">Plan + Execute</button>
+    <div id="plan"></div>
+  </div>
+
+  <div class="card">
+    <h3>Results</h3>
+    <div id="results"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

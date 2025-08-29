@@ -1,0 +1,7 @@
+Flask>=3.0
+SQLAlchemy>=2.0
+pandas>=2.2
+sqlglot>=25.0
+pydantic>=2.8
+uvicorn==0.30.6
+requests>=2.32
